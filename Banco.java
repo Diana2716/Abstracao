@@ -5,7 +5,6 @@ public class Banco {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        // Criando algumas contas
         ArrayList<Conta> contas = new ArrayList<>();
         contas.add(new ContaCorrente(101, "001", "João", 500.0));
         contas.add(new ContaPoupanca(102, "001", "Maria", 1000.0));
@@ -15,7 +14,7 @@ public class Banco {
 
         boolean sistemaAtivo = true;
         while (sistemaAtivo) {
-            // Tela de login
+         
             System.out.print("\nDigite o titular da conta (ou 'sair' para encerrar o sistema): ");
             String titularLogin = sc.nextLine();
             if (titularLogin.equalsIgnoreCase("sair")) {
@@ -25,7 +24,7 @@ public class Banco {
 
             System.out.print("Digite o número da conta: ");
             int numeroLogin = sc.nextInt();
-            sc.nextLine(); // Consumir a quebra de linha
+            sc.nextLine(); 
             System.out.print("Digite a agência da conta: ");
             String agenciaLogin = sc.nextLine();
 
@@ -39,7 +38,7 @@ public class Banco {
 
             if (contaAtual == null) {
                 System.out.println("Conta não encontrada! Tente novamente.");
-                continue; // Volta para o login
+                continue;
             }
 
             System.out.println("Login realizado com sucesso! Bem-vindo, " + contaAtual.titular);
@@ -80,9 +79,10 @@ public class Banco {
                 }
             } while (opcao != 0);
 
-            sc.nextLine(); // Consumir a quebra de linha antes do próximo login
+            sc.nextLine();
         }
 
         sc.close();
     }
+
 }
